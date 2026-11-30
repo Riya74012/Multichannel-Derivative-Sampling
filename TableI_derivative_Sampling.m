@@ -1,9 +1,10 @@
-function out = Figure8_TableI_consistent(useFast,saveOutputs)
-% Figure 8 and Table I: reconstruction from noisy Hermite samples
+function out = TableI_consistent(useFast,saveOutputs)
+% Table I: reconstruction from noisy Hermite samples
 
 if nargin < 1, useFast = true; end
 if nargin < 2, saveOutputs = true; end
-
+close all;
+clc;
 N = 4;
 X = 0.27*(-24:24);
 Y = 0.25 + 0.59*(-12:12);
@@ -112,15 +113,6 @@ disp(tableI);
 meanError = reshape(mean(noiseErrors,2),maxNu+1,nLevels);
 rmsError = reshape(sqrt(mean(noiseErrors.^2,2)),maxNu+1,nLevels);
 
-fig = figure('Color','w');
-semilogy(1:maxNu,cleanLocal(2:end),'k--','LineWidth',1.8);
-hold on;
-semilogy(1:maxNu,meanError(2:end,2:end),'LineWidth',1.5);
-xlabel('Iteration');
-ylabel('Mean local relative L^2 error');
-grid on; box on;
-ylim([1e-4 1]);
-legend('Noise-free','20 dB','30 dB','40 dB','Location','northeast');
 
 out = struct('tableI',tableI,'noiseErrors',noiseErrors,'meanError',meanError, ...
     'rmsError',rmsError,'cleanLocal',cleanLocal,'actualSNR',actualSNR, ...
@@ -131,7 +123,6 @@ out = struct('tableI',tableI,'noiseErrors',noiseErrors,'meanError',meanError, ..
 if saveOutputs
     folder = fullfile(fileparts(mfilename('fullpath')),'Figure8_TableI_results');
     if ~exist(folder,'dir'), mkdir(folder); end
-    print(fig,fullfile(folder,'Figure8.png'),'-dpng','-r300');
     writetable(tableI,fullfile(folder,'Table_I.csv'));
     curves = array2table([(0:maxNu).' cleanLocal meanError rmsError], ...
         'VariableNames',{'Iteration','Clean','Mean10','Mean20','Mean30', ...
