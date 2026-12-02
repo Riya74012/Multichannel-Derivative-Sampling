@@ -1,6 +1,7 @@
 clc;
 clear;
 close all;
+%Example 3.1: Gaussian 2D
 N = 64;
 w1 = linspace(-2,2,N);
 w2 = linspace(-2,2,N);
