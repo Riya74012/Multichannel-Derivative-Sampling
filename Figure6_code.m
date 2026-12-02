@@ -1,5 +1,5 @@
 function out = Figure8_graph(nTrials,saveOutputs)
-% Figure 
+% Figure 6
 if nargin < 1, nTrials = 50; end
 if nargin < 2, saveOutputs = true; end
 close all;
