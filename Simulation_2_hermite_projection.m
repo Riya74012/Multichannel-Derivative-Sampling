@@ -1,4 +1,5 @@
 function out = figure7_hermite_projection(makePlots, saveOutputs)
+%Simulation_2: Hermite Projection
 if nargin < 1, makePlots = true; end
 if nargin < 2, saveOutputs = true; end
 %Parameters
