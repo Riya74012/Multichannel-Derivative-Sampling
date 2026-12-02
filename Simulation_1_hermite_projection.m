@@ -1,5 +1,5 @@
 function out = figure5_hermite_projection_corrected(makePlots, saveOutputs)
-% Figure 5: sinc Hermite/projection reconstruction
+% Simmulation 1: sinc Hermite/projection reconstruction
 
 if nargin < 1, makePlots = true; end
 if nargin < 2, saveOutputs = true; end
