@@ -1,6 +1,5 @@
 clear; clc; close all;
-
-% Example 3.5: phi(x,y) = sinc(x+y) exp(-pi(x-y)^2)
+% Example 3.2: phi(x,y) = sinc(x+y) exp(-pi(x-y)^2)
 K = 20;
 Ns = 22;
 Nw = 64;
